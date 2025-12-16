@@ -1,0 +1,2 @@
+export { MatchInfoCard } from "./MatchInfoCard";
+
