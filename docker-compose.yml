@@ -1,0 +1,32 @@
+services:
+  # Backend API (eWorldCup)
+  backend:
+    image: eworldcup:latest
+    build:
+      context: https://github.com/SIITON/eWorldCup.git
+      pull: true
+    ports:
+      - "8080:8080"
+
+  # Frontend (Rock Paper Arena)
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    volumes:
+      # Mount source code for live development
+      - ./src:/app/src
+      - ./public:/app/public
+      - ./next.config.ts:/app/next.config.ts
+      - ./tsconfig.json:/app/tsconfig.json
+      # Exclude node_modules from mount (use container's installed deps)
+      - /app/node_modules
+      - /app/.next
+    environment:
+      - WATCHPACK_POLLING=true
+      - CHOKIDAR_USEPOLLING=true
+      - API_HOST=backend
+    depends_on:
+      - backend

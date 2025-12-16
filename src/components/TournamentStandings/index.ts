@@ -1,0 +1,2 @@
+export { TournamentStandings } from "./TournamentStandings";
+
